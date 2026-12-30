@@ -1,0 +1,45 @@
+{
+  "name": "deps-explained",
+  "version": "0.1.0",
+  "description": "Outdated npm packages explained in plain English. No AI, no login.",
+  "type": "module",
+  "bin": {
+    "deps-explained": "bin/deps-explained.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs/screenshot.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "npm",
+    "cli",
+    "dependencies",
+    "outdated",
+    "security",
+    "supply-chain",
+    "osv",
+    "npx",
+    "beginner-friendly",
+    "vibe-coding",
+    "nodejs"
+  ],
+  "author": "FunkyBeatz (https://webfrens.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FunkyBeatz/deps-explained.git"
+  },
+  "homepage": "https://github.com/FunkyBeatz/deps-explained#readme",
+  "bugs": {
+    "url": "https://github.com/FunkyBeatz/deps-explained/issues"
+  }
+}
