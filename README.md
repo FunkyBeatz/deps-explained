@@ -36,6 +36,46 @@ Flags go after the GitHub package name, for example: `npx github:FunkyBeatz/deps
 
 By default the exit code is 0, because the report is informational.
 
+## What you need
+
+- Run it from your project's root folder (the one with `package.json`).
+- Node.js 18 or newer.
+- Ideally run `npm install` first so `node_modules` or a lockfile exists.
+- It only checks npm/JavaScript projects, not Python or other languages.
+
+## Try it in 30 seconds
+
+1. Make a tiny sample project (works on Windows, macOS, and Linux):
+
+```bash
+mkdir deps-explained-demo
+cd deps-explained-demo
+```
+
+2. Save this as `package.json` in that folder:
+
+```json
+{
+  "name": "deps-explained-demo",
+  "private": true,
+  "dependencies": {
+    "lodash": "4.17.15",
+    "axios": "0.21.0",
+    "express": "4.17.1"
+  },
+  "devDependencies": {
+    "minimist": "1.2.0"
+  }
+}
+```
+
+3. Install, then run the tool:
+
+```bash
+npm install
+npx github:FunkyBeatz/deps-explained
+```
+
 ## What you see per package
 
 - **What it does**: the package description from the npm registry.
@@ -104,6 +144,15 @@ It may not exist on the npm registry, be installed from git, or the registry cou
 **Can I use it in CI?**
 Yes. Use `--json` for machine-readable output and `--ci` to fail when known security issues are found.
 
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| `No package.json found in ...` | You are not in a Node project folder. `cd` into the folder that has `package.json`. Python and other projects are not supported. |
+| `npm error could not determine executable to run` | Use `npx github:FunkyBeatz/deps-explained`, not `npx deps-explained`. |
+| Versions look wrong or missing | The tool reads installed versions from `node_modules` first, then `package-lock.json`, then the range in `package.json`. Without `npm install`, it falls back to the lockfile or that range, so versions may be approximate. Run `npm install` first when you can. |
+| Security or latest-version info is missing | The tool needs internet to reach the public npm registry (`registry.npmjs.org`) and OSV (`api.osv.dev`). |
+
 ## Development
 
 ```bash
@@ -115,7 +164,7 @@ node bin/deps-explained.js --help
 
 ## License
 
-[MIT](LICENSE) © FunkyBeatz.
+MIT © FunkyBeatz
 
 ---
 
