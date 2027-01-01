@@ -9,7 +9,7 @@ import { formatReport, formatJson } from "./format.js";
 export const HELP = `deps-explained - outdated npm packages explained in plain English
 
 Usage
-  npx deps-explained [options] [folder]
+  npx github:FunkyBeatz/deps-explained [options] [folder]
 
 Options
   --json        Print machine-readable JSON instead of text

@@ -73,7 +73,7 @@ export const vulns = {
   },
 };
 
-/** Mock fetch serving the registry and OSV from fixtures. */
+/** Mock fetch serving the registry and OSV from fixtures. Never hits the network. */
 export function mockFetch({ offline = false, osvDown = false, calls = [] } = {}) {
   return async (url, init = {}) => {
     calls.push({ url, method: init.method || "GET" });
@@ -99,7 +99,18 @@ export function mockFetch({ offline = false, osvDown = false, calls = [] } = {})
       const id = url.split("/").pop();
       return vulns[id] ? json(vulns[id]) : json({}, 404);
     }
-    return json({}, 404);
+    throw new Error(`Unexpected fetch URL in tests (offline mock): ${url}`);
+  };
+}
+
+/** Fail the suite if anything tries to use the real network via global fetch. */
+export function installOfflineFetchGuard() {
+  const previous = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    throw new Error(`Real network fetch blocked in tests: ${url}`);
+  };
+  return () => {
+    globalThis.fetch = previous;
   };
 }
 

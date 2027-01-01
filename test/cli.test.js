@@ -6,7 +6,10 @@ import { join } from "node:path";
 import { main, parseArgs } from "../src/cli.js";
 import { createColors, stripAnsi } from "../src/colors.js";
 import { readProject } from "../src/project.js";
-import { makeProject, mockFetch, capture, NOW } from "./helpers.js";
+import { makeProject, mockFetch, capture, NOW, installOfflineFetchGuard } from "./helpers.js";
+
+const restoreFetch = installOfflineFetchGuard();
+process.on("exit", restoreFetch);
 
 async function run(args, { dir, fetch = mockFetch(), env = {} } = {}) {
   const io = capture();
@@ -25,7 +28,7 @@ test("parseArgs", () => {
 test("help and version", async () => {
   const h = await run(["--help"]);
   assert.equal(h.code, 0);
-  assert.match(h.out, /npx deps-explained/);
+  assert.match(h.out, /npx github:FunkyBeatz\/deps-explained/);
   const v = await run(["--version"]);
   assert.equal(v.out.trim(), JSON.parse(readFileSync(new URL("../package.json", import.meta.url))).version);
 });
