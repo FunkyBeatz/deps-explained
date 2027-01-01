@@ -25,7 +25,7 @@ test("parseArgs", () => {
 test("help and version", async () => {
   const h = await run(["--help"]);
   assert.equal(h.code, 0);
-  assert.match(h.out, /npx deps-explained/);
+  assert.match(h.out, /npx github:FunkyBeatz\/deps-explained/);
   const v = await run(["--version"]);
   assert.equal(v.out.trim(), JSON.parse(readFileSync(new URL("../package.json", import.meta.url))).version);
 });

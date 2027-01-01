@@ -11,10 +11,10 @@ Saw a "new version available" notice, or `npm outdated` showing a table you don'
 Run it inside your project folder (the one with `package.json`):
 
 ```bash
-npx deps-explained
+npx github:FunkyBeatz/deps-explained
 ```
 
-Nothing is installed permanently. You need Node.js 18 or newer.
+It runs straight from GitHub: no npm account needed. The first run downloads it; later runs reuse the cache. Nothing is installed permanently. You need Node.js 18 or newer.
 
 ### Options
 
@@ -28,7 +28,9 @@ Nothing is installed permanently. You need Node.js 18 or newer.
 | `-h`, `--help` | Show help |
 | `-v`, `--version` | Show the version |
 
-You can also pass a folder: `npx deps-explained ./my-app`.
+You can also pass a folder: `npx github:FunkyBeatz/deps-explained ./my-app`.
+
+Flags go after the GitHub package name, for example: `npx github:FunkyBeatz/deps-explained --json`.
 
 By default the exit code is 0, because the report is informational.
 
@@ -80,7 +82,7 @@ These are warning signs, not proof that something is wrong.
 ## FAQ
 
 **My framework says "New version available". What does that mean?**
-Some tools, like Astro, show a notice when a newer version of the framework exists. That is only a hint. Run `npx deps-explained` in the same project to see if that update is a safe patch, a minor update, or a major update that can break things, and whether it fixes security issues.
+Some tools, like Astro, show a notice when a newer version of the framework exists. That is only a hint. Run `npx github:FunkyBeatz/deps-explained` in the same project to see if that update is a safe patch, a minor update, or a major update that can break things, and whether it fixes security issues.
 
 **Does this update my packages?**
 No. It only explains. You decide what to update, for example with `npm install package@latest`.
@@ -111,7 +113,7 @@ node bin/deps-explained.js --help
 
 ## License
 
-[MIT](LICENSE) by FunkyBeatz.
+[MIT](LICENSE) © FunkyBeatz.
 
 ---
 
