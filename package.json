@@ -14,7 +14,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/cli.test.js test/redflags.test.js test/semver.test.js"
   },
   "engines": {
     "node": ">=18"

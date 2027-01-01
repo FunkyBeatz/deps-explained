@@ -6,7 +6,10 @@ import { join } from "node:path";
 import { main, parseArgs } from "../src/cli.js";
 import { createColors, stripAnsi } from "../src/colors.js";
 import { readProject } from "../src/project.js";
-import { makeProject, mockFetch, capture, NOW } from "./helpers.js";
+import { makeProject, mockFetch, capture, NOW, installOfflineFetchGuard } from "./helpers.js";
+
+const restoreFetch = installOfflineFetchGuard();
+process.on("exit", restoreFetch);
 
 async function run(args, { dir, fetch = mockFetch(), env = {} } = {}) {
   const io = capture();

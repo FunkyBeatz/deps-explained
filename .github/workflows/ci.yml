@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # Zero dependencies: no package-lock / npm ci needed.
+      - name: Run tests
+        run: npm test
+
+  npx-install:
+    name: npx-install (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    # Same-repo SHAs only: fork PR heads are not on github.repository.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Resolve 12-char short SHA
+        id: sha
+        shell: bash
+        run: |
+          # npm 10.8.2 can break when installing from a full 40-character commit SHA,
+          # while a 12-character SHA works.
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            FULL="${{ github.event.pull_request.head.sha }}"
+          else
+            FULL="${{ github.sha }}"
+          fi
+          SHORT="${FULL:0:12}"
+          echo "short=${SHORT}" >> "$GITHUB_OUTPUT"
+          echo "Using short SHA ${SHORT}"
+      - name: Smoke via GitHub npx install
+        shell: bash
+        run: |
+          # npm 10.8.2 can break when installing from a full 40-character commit SHA,
+          # while a 12-character SHA works.
+          CACHE="$(mktemp -d)"
+          export npm_config_cache="$CACHE"
+          npx --yes "github:${{ github.repository }}#${{ steps.sha.outputs.short }}" --help
+          npx --yes "github:${{ github.repository }}#${{ steps.sha.outputs.short }}" --version

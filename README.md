@@ -1,5 +1,7 @@
 # deps-explained
 
+[![CI](https://github.com/FunkyBeatz/deps-explained/actions/workflows/ci.yml/badge.svg)](https://github.com/FunkyBeatz/deps-explained/actions/workflows/ci.yml)
+
 **Outdated npm packages explained in plain English. No AI, no login.**
 
 ![deps-explained terminal output](docs/screenshot.png)
