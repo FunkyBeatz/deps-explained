@@ -24,25 +24,30 @@ jobs:
       - name: Run tests
         run: npm test
 
-  # Same matrix as test, but one macOS job at a time: GitHub hosted
-  # macos arm64 capacity often cannot acquire three concurrent runners.
+  # One macos-latest job that still runs npm test on Node 18, 20 and 22.
+  # Three concurrent (or queued) macOS jobs often fail hosted runner
+  # acquisition: "The job was not acquired by Runner of type hosted".
   test-macos:
-    name: test (${{ matrix.os }}, node ${{ matrix.node }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        os: [macos-latest]
-        node: [18, 20, 22]
+    name: test (macos-latest)
+    runs-on: macos-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 18
       # Zero dependencies: no package-lock / npm ci needed.
-      - name: Run tests
+      - name: Run tests on Node 18
+        run: npm test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run tests on Node 20
+        run: npm test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run tests on Node 22
         run: npm test
 
   npx-install:
